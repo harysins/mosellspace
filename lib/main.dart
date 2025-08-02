@@ -4,7 +4,8 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'providers/auth_provider.dart';
 import 'providers/properties_provider.dart';
-import 'screens/welcome_auth_screen.dart'; // <--- استيراد الشاشة الجديدة
+import 'providers/notification_provider.dart'; // إضافة مزود الإشعارات
+import 'screens/welcome_auth_screen.dart';
 import 'constants/app_colors.dart';
 
 void main() async {
@@ -25,6 +26,10 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(
           create: (_) => PropertiesProvider()..initializePropertiesStream(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              NotificationProvider()..initialize(), // إضافة مزود الإشعارات
         ),
       ],
       child: MaterialApp(
@@ -91,7 +96,7 @@ class MyApp extends StatelessWidget {
             style: TextButton.styleFrom(foregroundColor: AppColors.primaryBlue),
           ),
         ),
-        home: const WelcomeAuthScreen(), // <--- البدء من هنا
+        home: const WelcomeAuthScreen(),
       ),
     );
   }

@@ -10,6 +10,8 @@ android {
     compileSdk = 35
 
     compileOptions {
+        // إضافة الخيار الجديد هنا لتمكين Desugaring
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -21,7 +23,7 @@ android {
     defaultConfig {
         applicationId = "com.example.mosell"
         minSdk = 23
-        targetSdk = 34 // أو 35 إذا تبي كل شيء متطابق
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
     }
@@ -35,4 +37,9 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // إضافة التبعية الخاصة بـ Desugaring هنا
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
 }
